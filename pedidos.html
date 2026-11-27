@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrinho e pedidos | Livraria Peru</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="cabecalho-site">
+    <div class="conteudo-cabecalho">
+      <a class="marca" href="index.html" aria-label="Livraria Peru - início">
+        <span class="simbolo-marca">LA</span>
+        <span>Livraria Peru</span>
+      </a>
+
+      <nav class="navegacao-principal" aria-label="Navegação principal">
+        <a href="index.html#catalogo">Livros</a>
+        <a class="ativo" href="pedidos.html">Carrinho e pedidos</a>
+      </nav>
+
+      <a class="botao-carrinho" href="pedidos.html" aria-label="Carrinho e pedidos">
+        Carrinho <span id="contadorCarrinho">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="pagina-pedidos">
+    <div class="cabecalho-pedidos">
+      <p class="rotulo-secao">SUA CONTA</p>
+      <h1>Carrinho e pedidos</h1>
+      <p>Acompanhe os livros que deseja comprar e suas compras realizadas.</p>
+    </div>
+
+    <div class="colunas-pedidos">
+      <section class="painel-pedidos painel-carrinho" aria-labelledby="tituloCarrinho">
+        <div class="titulo-painel">
+          <div>
+            <p class="rotulo-secao">PRÓXIMA COMPRA</p>
+            <h2 id="tituloCarrinho">Meu carrinho</h2>
+          </div>
+          <a class="link-voltar" href="index.html#catalogo">Continuar comprando</a>
+        </div>
+
+        <p class="aviso-pedidos" id="mensagemCarrinho" role="status" hidden></p>
+        <div id="listaCarrinho"></div>
+        <p class="carrinho-vazio" id="carrinhoVazio" hidden>
+          Seu carrinho está vazio. Explore o catálogo para encontrar seu próximo livro.
+        </p>
+
+        <div class="resumo-carrinho" id="resumoCarrinho" hidden>
+          <p><span>Total</span><strong id="totalCarrinho">R$ 0,00</strong></p>
+        </div>
+
+        <form class="formulario-pedido" id="formularioPedido" hidden>
+          <h3>Dados para o pedido</h3>
+          <label>Nome completo
+            <input name="nome" type="text" autocomplete="name" required>
+          </label>
+          <label>E-mail
+            <input name="email" type="email" autocomplete="email" required>
+          </label>
+          <label>Endereço
+            <input name="endereco" type="text" autocomplete="street-address" required>
+          </label>
+          <label>Pagamento
+            <select name="pagamento">
+              <option>Cartão de crédito</option>
+              <option>PIX</option>
+              <option>Boleto</option>
+            </select>
+          </label>
+          <button class="botao-principal largura-total" type="submit">Finalizar pedido</button>
+        </form>
+      </section>
+
+      <section class="painel-pedidos painel-historico" aria-labelledby="tituloPedidos">
+        <div class="titulo-painel">
+          <div>
+            <p class="rotulo-secao">HISTÓRICO</p>
+            <h2 id="tituloPedidos">Meus pedidos</h2>
+          </div>
+        </div>
+        <div id="listaPedidos"></div>
+        <p class="pedidos-vazios" id="pedidosVazios" hidden>
+          Seus pedidos finalizados aparecerão aqui.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <script src="pedidos.js"></script>
+</body>
+</html>
