@@ -24,24 +24,5 @@ INSERT INTO livros (id, titulo, autor, genero, preco) VALUES
   (7, 'Dom Quixote', 'Miguel de Cervantes', 'Aventura', 54.90),
   (8, 'Frankenstein', 'Mary Shelley', 'Terror', 37.90);
 
-INSERT INTO estoque (livro_id, quantidade) VALUES
-  (1, 12),
-  (2, 8),
-  (3, 5),
-  (4, 0),
-  (5, 3),
-  (6, 7),
-  (7, 0),
-  (8, 4);
 
-SELECT
-  l.id,
-  l.titulo,
-  l.autor,
-  l.genero,
-  l.preco,
-  e.quantidade AS estoque
-FROM livros l
-JOIN estoque e ON e.livro_id = l.id
-ORDER BY l.titulo;
 
