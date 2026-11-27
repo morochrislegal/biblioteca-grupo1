@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Livraria Aurora</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="cabecalho-site">
+    <div class="conteudo-cabecalho">
+      <a class="marca" href="#" aria-label="Livraria Aurora - início">
+        <span class="simbolo-marca">LA</span>
+        <span>Livraria Peru</span>
+      </a>
+
+      <nav class="navegacao-principal" aria-label="Navegação principal">
+        <a class="ativo" href="#">Loja</a>
+        <a href="#catalogo">Livros</a>
+        <a href="#catalogo">Categorias</a>
+      </nav>
+
+      <button class="botao-carrinho" id="botaoCarrinho" type="button" aria-label="Carrinho">
+        Carrinho <span id="contadorCarrinho">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="catalogo" id="catalogo">
+      <div class="cabecalho-catalogo">
+        <div>
+          <p class="rotulo-secao">CATÁLOGO</p>
+          <h1>Encontre o seu próximo livro</h1>
+        </div>
+
+        <form class="caixa-pesquisa" id="formularioPesquisa" role="search">
+          <label class="somente-leitores" for="entradaPesquisa">Pesquisar livros</label>
+          <input id="entradaPesquisa" type="search" placeholder="Título, autor ou categoria" autocomplete="off">
+          <button type="submit">Buscar</button>
+        </form>
+      </div>
+
+      <div class="barra-catalogo">
+        <p id="contadorResultados" class="contador-resultados">8 livros</p>
+        <select id="selecaoOrdenacao" aria-label="Ordenar livros">
+          <option value="featured">Em destaque</option>
+          <option value="priceAsc">Menor preço</option>
+          <option value="priceDesc">Maior preço</option>
+          <option value="title">Nome A-Z</option>
+        </select>
+      </div>
+
+      <div class="grade-livros" id="gradeLivros"></div>
+      <p class="estado-vazio" id="estadoVazio" hidden>Nenhum livro encontrado para esta pesquisa.</p>
+    </section>
+  </main>
+
+  <div class="fundo-modal" id="modalFinalizacao" hidden>
+    <section class="modal-finalizacao" role="dialog" aria-modal="true" aria-labelledby="tituloFinalizacao">
+      <button class="fechar-modal" id="fecharModal" type="button" aria-label="Fechar">×</button>
+
+      <div id="conteudoFinalizacao">
+        <p class="rotulo-secao">FINALIZAÇÃO</p>
+        <h2 id="tituloFinalizacao">Finalizar compra</h2>
+
+        <div class="livro-finalizacao">
+          <div class="capa-finalizacao" id="capaFinalizacao"></div>
+          <div>
+            <strong id="tituloLivroFinalizacao"></strong>
+            <span id="autorLivroFinalizacao"></span>
+          </div>
+          <strong id="precoLivroFinalizacao"></strong>
+        </div>
+
+        <form id="formularioFinalizacao">
+          <div class="linha-formulario">
+            <label>Nome completo
+              <input name="name" type="text" required>
+            </label>
+            <label>E-mail
+              <input name="email" type="email" required>
+            </label>
+          </div>
+          <label>Endereço
+            <input name="address" type="text" required>
+          </label>
+          <div class="linha-formulario">
+            <label>Pagamento
+              <select name="payment">
+                <option>Cartão de crédito</option>
+                <option>PIX</option>
+                <option>Boleto</option>
+              </select>
+            </label>
+            <label>Quantidade
+              <input id="entradaQuantidade" name="quantity" type="number" min="1" value="1" required>
+            </label>
+          </div>
+          <p class="mensagem-estoque" id="mensagemEstoque"></p>
+          <button class="botao-principal largura-total" id="confirmarCompra" type="submit">Confirmar compra fictícia</button>
+        </form>
+      </div>
+
+      <div class="visualizacao-sucesso" id="visualizacaoSucesso" hidden>
+        <span class="icone-sucesso">✓</span>
+        <h2>Compra realizada</h2>
+        <p>Seu pedido fictício foi registrado com sucesso.</p>
+        <button class="botao-principal largura-total" id="continuarComprando" type="button">Continuar comprando</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
